@@ -21,6 +21,11 @@ app.include_router(games_router)
 async def home():
     player = get_player()
     achievements = get_achievements()
+    level = player["xp"] // 500 + 1
+    current_level_xp = player["xp"] % 500
+    next_level_xp = 500
+    xp_left = next_level_xp - current_level_xp
+    progress_percent = (current_level_xp / next_level_xp) * 100
 
     return f"""
 <!DOCTYPE html>
@@ -242,17 +247,17 @@ async def home():
     <div class="level-card">
         <div class="level-header">
             <div>
-                <div class="level-badge">🎖️ Level 4 Scholar</div>
+                <div class="level-badge">🎖️ Level {level} Scholar</div>
                 <h2>Knowledge Progress</h2>
-                <p>{player["xp"]} / 2000 XP</p>
+                <p>{current_level_xp} / {next_level_xp} XP</p>
             </div>
 
             <div style="text-align:right;">
-                <div style="font-size:32px;font-weight:800;">4</div>
-                <small style="color:#aab3cf;">310 XP left</small>
+                <div style="font-size:32px;font-weight:800;">{level}</div>
+                <small style="color:#aab3cf;">{xp_left} XP left</small>
             </div>
         </div>
-
+        
         <div class="level-progress">
             <div class="level-progress-bar"></div>
         </div>

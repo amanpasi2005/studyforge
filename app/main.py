@@ -257,9 +257,9 @@ async def home():
                 <small style="color:#aab3cf;">{xp_left} XP left</small>
             </div>
         </div>
-        
+
         <div class="level-progress">
-            <div class="level-progress-bar"></div>
+            <div class="level-progress-bar" style="width:{progress_percent}%"></div>
         </div>
     </div>
 

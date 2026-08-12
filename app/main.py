@@ -330,7 +330,7 @@ async def home():
                     <p>Improve your typing speed with study-related content.</p>
                 </div>
 
-                <<a href="/notes/upload" class="game-link">
+                <a href="/notes/upload" class="game-link">
     <div class="game">
         <div class="icon">📝</div>
         <h3>Study Notes</h3>

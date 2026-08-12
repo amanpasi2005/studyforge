@@ -3,6 +3,7 @@ from fastapi.responses import HTMLResponse
 
 from app.database import init_db, get_player, get_achievements
 from app.routes.games import router as games_router
+from app.routes.notes import router as notes_router
 
 app = FastAPI(
     title="StudyForge",
@@ -15,6 +16,7 @@ init_db()
 
 # Include game routes
 app.include_router(games_router)
+app.include_router(notes_router)
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -328,6 +330,16 @@ async def home():
                     <p>Improve your typing speed with study-related content.</p>
                 </div>
 
+                <a href="/notes" class="game-link">
+    <div class="game">
+        <div class="icon">📝</div>
+        <h3>Study Notes</h3>
+        <p>Create notes, organize subjects, and turn them into games.</p>
+    </div>
+</a>
+
+                
+
             </div>
 
         </div>
@@ -347,8 +359,6 @@ async def home():
         </div>
 
     </div>
-
-</div>
 
 <div class="card" style="margin-top:24px;">
     <div class="section-title">
